@@ -25,7 +25,7 @@
   "dependencies": {
     "@solana/spl-token": "^0.4.5",
     "@solana/web3.js": "^1.95.0",
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.8.0",
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.2",
