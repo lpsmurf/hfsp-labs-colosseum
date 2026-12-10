@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@hfsp/x402-sdk": "file:../x402-sdk",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "helmet": "^8.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.0.0"
