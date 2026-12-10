@@ -1,7 +1,7 @@
 {
   "name": "@clawdrop/vpn",
   "version": "0.1.0",
-  "description": "x402-gated anonymous HTTP proxy \u2014 pay USDC, get a time-limited session. Registered on SAP marketplace.",
+  "description": "x402-gated anonymous HTTP proxy — pay USDC, get a time-limited session. Registered on SAP marketplace.",
   "author": "Clawdrop <info@hfsp.xyz>",
   "license": "MIT",
   "type": "module",
@@ -12,13 +12,13 @@
     "sap:register": "tsx src/scripts/register-sap.ts"
   },
   "dependencies": {
+    "@hfsp/x402-common": "file:../x402-common",
     "@oobe-protocol-labs/synapse-sap-sdk": "^0.19.8",
     "@solana/web3.js": "^1.98.0",
     "better-sqlite3": "^9.6.0",
     "dotenv": "^17.4.2",
     "express": "^4.22.3",
-    "uuid": "^14.0.0",
-    "@hfsp/x402-common": "file:../x402-common"
+    "uuid": "^14.0.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
