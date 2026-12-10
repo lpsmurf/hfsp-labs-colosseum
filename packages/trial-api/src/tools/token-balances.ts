@@ -1,5 +1,5 @@
 import { createTool } from '@mastra/core/tools';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import axios from 'axios';
 import { withCache } from './_cache.js';
 import { SYMBOL_MAP } from './_helpers.js';

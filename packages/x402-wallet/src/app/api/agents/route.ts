@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { listAgents, upsertAgent, insertTransaction } from '@/lib/db';
 import { fetchRecentUsdcTxs } from '@/lib/helius';
 import { randomUUID } from 'crypto';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import type { X402Transaction } from '@/lib/types';
 
 export function GET() {

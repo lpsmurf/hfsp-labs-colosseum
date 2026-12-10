@@ -18,7 +18,7 @@
  */
 
 import { Router } from 'express';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { makeX402Gate } from '../middleware/x402.js';
 import { NETWORKS } from '@hfsp/x402-common';
 import { claimPayment, recordSubmission, completePayment, releaseUnsubmittedPayment } from '../services/nullifier.js';
