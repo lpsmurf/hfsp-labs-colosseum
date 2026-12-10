@@ -14,7 +14,7 @@
 //     5. Return gift card / top-up result to agent
 //
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import env from "../config.js";
 import { crPhase1, getOrder } from "../services/cryptorefills.js";
 import { payAndFulfill } from "../services/paysolana.js";

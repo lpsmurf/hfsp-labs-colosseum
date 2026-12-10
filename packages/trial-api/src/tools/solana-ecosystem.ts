@@ -1,5 +1,5 @@
-import { createTool } from '@mastra/core/tools';
-import { z } from 'zod';
+import { createTool } from './_tool.js';
+import { z } from 'zod/v3';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);

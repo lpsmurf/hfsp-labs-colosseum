@@ -14,7 +14,7 @@
 // is attributed to the project and the buyer counts as a signer.
 import { Router } from "express";
 import { randomBytes } from "crypto";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ethers } from "ethers";
 import { toDataSuffix } from "@celo/attribution-tags";
 import { verifyCheckoutPayment, orderCode, GRACE_SECONDS } from "../services/checkoutVerify.js";

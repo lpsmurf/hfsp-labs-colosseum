@@ -2,7 +2,7 @@
 // Payment: direct Solana mainnet USDC via Helius tx verification (X-Solana-Tx header).
 // Agent flow: POST /api/vpn/hour → 402 → pay on-chain → confirm via Helius → retry → { ip, serverWgPubKey }
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { claimLimiter } from "../middleware/rateLimiter.js";
 import { requireSolanaPayment } from "../middleware/solanaPayment.js";
 import { createVpnServer } from "../services/hetzner.js";

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { z } from "zod";
+import { z } from "zod/v3";
 
 import { agentKitSchemaToJsonSchema, createMcpServer, type AgentKitAction } from "./index.js";
 

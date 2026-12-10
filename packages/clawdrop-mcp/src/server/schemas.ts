@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // Solana base58 public key: 32-44 chars, base58 alphabet
 const SolanaWalletSchema = z
