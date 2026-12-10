@@ -1,6 +1,6 @@
 // Celo rail configuration. Optional: when any required value is missing the
 // Celo routes are not mounted, and the existing Solana store is unaffected.
-import { z } from "zod";
+import { z } from "zod/v3";
 import "./config.js"; // loads .env
 
 const schema = z.object({

@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 const envSchema = z.object({
   PORT:              z.string().default('3001'),

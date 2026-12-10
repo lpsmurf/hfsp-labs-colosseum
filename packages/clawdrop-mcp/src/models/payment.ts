@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 /**
  * Payment Model - tracks SOL/HERD payments for tier purchases

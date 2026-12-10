@@ -3,7 +3,7 @@
 // Agent flow: POST /api/vps/hour → 402 → wallet signs Base USDC transfer →
 //             retry with X-PAYMENT header → facilitator verifies → { ip, wireguardClientConf }
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { claimLimiter } from "../middleware/rateLimiter.js";
 import { createVpsServer } from "../services/hetzner.js";
 import { registerServerLease } from "../services/leaseExpiry.js";

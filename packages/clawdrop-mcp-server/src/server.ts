@@ -8,7 +8,7 @@ import { Keypair } from '@solana/web3.js';
 import bs58 from 'bs58';
 import express from 'express';
 import { randomUUID } from 'crypto';
-import z from 'zod';
+import z from 'zod/v3';
 import { clawdropTools } from './clawdrop-tools.js';
 import { listX402Tools, callX402Tool } from './x402-proxy.js';
 
