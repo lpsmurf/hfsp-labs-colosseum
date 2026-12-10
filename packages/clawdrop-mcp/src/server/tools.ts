@@ -1209,7 +1209,7 @@ async function handleRenewSubscription(input: unknown): Promise<string> {
 }
 
 async function handleGetCredits(input: unknown): Promise<string> {
-  const { agent_id, owner_wallet } = (await import('zod')).z.object({ agent_id: (await import('zod')).z.string(), owner_wallet: (await import('zod')).z.string() }).parse(input);
+  const { agent_id, owner_wallet } = (await import('zod/v3')).z.object({ agent_id: (await import('zod/v3')).z.string(), owner_wallet: (await import('zod/v3')).z.string() }).parse(input);
   const agent = getAgent(agent_id);
   if (!agent) throw new Error('Agent not found');
   if (agent.owner_wallet !== owner_wallet) throw new Error('Unauthorized');
@@ -1224,7 +1224,7 @@ async function handleGetCredits(input: unknown): Promise<string> {
 }
 
 async function handleTopUpCredits(input: unknown): Promise<string> {
-  const { z } = await import('zod');
+  const { z } = await import('zod/v3');
   const parsed = z.object({
     agent_id: z.string(),
     owner_wallet: z.string(),
@@ -1253,7 +1253,7 @@ async function handleTopUpCredits(input: unknown): Promise<string> {
 }
 
 async function handleListAgents(input: unknown): Promise<string> {
-  const { owner_wallet } = (await import('zod')).z.object({ owner_wallet: (await import('zod')).z.string() }).parse(input);
+  const { owner_wallet } = (await import('zod/v3')).z.object({ owner_wallet: (await import('zod/v3')).z.string() }).parse(input);
   const myAgents = listAgents(owner_wallet);
   const now = Date.now();
   const result = myAgents.map(a => {
@@ -1277,7 +1277,7 @@ async function handleListAgents(input: unknown): Promise<string> {
 }
 
 async function handleMakeAgentPublic(input: unknown): Promise<string> {
-  const z = (await import('zod')).z;
+  const z = (await import('zod/v3')).z;
   const parsed = z.object({
     agent_id: z.string(),
     owner_wallet: z.string(),
@@ -1295,7 +1295,7 @@ async function handleMakeAgentPublic(input: unknown): Promise<string> {
 }
 
 async function handleBrowseRegistry(input: unknown): Promise<string> {
-  const z = (await import('zod')).z;
+  const z = (await import('zod/v3')).z;
   const parsed = z.object({
     tag: z.string().optional(),
     bundle: z.string().optional(),
@@ -1479,7 +1479,7 @@ async function handleCheckTokenRisk(input: unknown): Promise<string> {
 // ─── Deployment Walkthrough Tool ──────────────────────────────────────────────
 
 async function handleDeploymentWalkthrough(input: unknown): Promise<string> {
-  const { z } = await import('zod');
+  const { z } = await import('zod/v3');
   const parsed = z.object({
     step: z.number().default(0),
     selected_tier: z.string().optional(),

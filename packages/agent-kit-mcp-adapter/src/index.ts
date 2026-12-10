@@ -13,7 +13,7 @@
 import { McpServer, fromJsonSchema, type JsonSchemaType } from "@modelcontextprotocol/server";
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/server/validators/ajv";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { z, type ZodTypeAny } from "zod";
+import { z, type ZodTypeAny } from "zod/v3";
 
 /**
  * Agent Kit actions define their schemas with zod 3; @modelcontextprotocol/server
@@ -75,7 +75,7 @@ export function agentKitSchemaToJsonSchema(schema: ZodTypeAny): ToolJsonSchema {
     );
   }
 
-  const json = zodToJsonSchema(schema, { $refStrategy: "none", target: "jsonSchema7" }) as
+  const json = zodToJsonSchema(schema as never, { $refStrategy: "none", target: "jsonSchema7" }) as
     Record<string, unknown>;
 
   // zodToJsonSchema emits a $schema key and may hoist definitions; MCP wants a

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Self-Manifest: What the agent knows about itself at boot time.

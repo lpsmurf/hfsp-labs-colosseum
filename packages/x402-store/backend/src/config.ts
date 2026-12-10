@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import * as dotenv from "dotenv";
 import { fileURLToPath } from "url";
 import path from "path";

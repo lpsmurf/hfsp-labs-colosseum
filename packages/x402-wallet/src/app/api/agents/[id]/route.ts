@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAgent, setAgentStatus, listSkills, getSpendSummary } from '@/lib/db';
 import { fetchWalletBalance } from '@/lib/helius';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
