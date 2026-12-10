@@ -116,7 +116,7 @@ step_ssh_export() {
     info "  VPS ID: 1313715 → Browser SSH → run export commands"
     info "Option C: Use Hostinger API to get VNC access:"
     info "  curl -X POST https://api.hostinger.com/v1/vps/1313715/restart \\"
-    info "    -H 'Authorization: Bearer 9L8MHqOGJ0ryhiD9SyDIzKkgSgtGfN8x7RlNo7fN1fc23c37'"
+    info "    -H 'Authorization: Bearer ${HOSTINGER_API_TOKEN}'"
     info ""
     info "After getting access, run on VPS:"
     info "  tar czf /tmp/clawdrop-data.tar.gz /opt/hfsp-labs/data/ 2>/dev/null || true"
@@ -253,8 +253,8 @@ step_pm2() {
   npm run build 2>/dev/null && ok "Build succeeded" || warn "Build had errors — check output above"
 
   info "Starting services with PM2..."
-  pm2 start "$REPO_ROOT/mac-mini-ecosystem.config.json" --env production 2>/dev/null \
-    || pm2 restart "$REPO_ROOT/mac-mini-ecosystem.config.json" 2>/dev/null \
+  pm2 start "$REPO_ROOT/config/pm2/mac-mini-ecosystem.config.json" --env production 2>/dev/null \
+    || pm2 restart "$REPO_ROOT/config/pm2/mac-mini-ecosystem.config.json" 2>/dev/null \
     || fail "PM2 start failed — check that dist/ files exist (npm run build)"
 
   pm2 save
