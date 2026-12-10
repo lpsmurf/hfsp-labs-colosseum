@@ -1,5 +1,5 @@
 // Request schemas for the Celo rail, shared by the x402 and checkout routes.
-import { z } from "zod";
+import { z } from "zod/v3";
 
 export const OrderBodySchema = z.object({
   email: z.string().email(),

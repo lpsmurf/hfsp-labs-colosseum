@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { listSkills, upsertSkill, toggleSkill, deleteSkill, deleteSkillByMarketId } from '@/lib/db';
 import { randomUUID } from 'crypto';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
