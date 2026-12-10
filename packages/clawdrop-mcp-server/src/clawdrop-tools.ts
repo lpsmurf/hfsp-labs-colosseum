@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 const api = axios.create({
   baseURL: process.env.HFSP_API_URL ?? 'https://clawdrop.live/api',

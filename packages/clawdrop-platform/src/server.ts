@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { db } from './db/index.js';
 
 const EnvSchema = z.object({

@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { poly } from './poly-agent.js';
 import { checkAndIncrement, getQuota, saveEmail } from './rate-limit.js';
 import { isBudgetExhausted, getBudgetRemaining, recordSpend, estimateCost, tryRecordSpend } from './budget-guard.js';

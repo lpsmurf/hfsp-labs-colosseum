@@ -16,7 +16,7 @@
 
 import { Router } from 'express';
 import { ethers } from 'ethers';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { config, GNOSIS_TOKENS, GNOSIS_CHAIN_ID } from '../config.js';
 
 export const circlesRouter = Router();

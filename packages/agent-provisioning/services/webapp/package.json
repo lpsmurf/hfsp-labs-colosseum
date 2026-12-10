@@ -15,7 +15,7 @@
     "axios": "^1.6.2",
     "react-query": "^3.39.3",
     "react-hook-form": "^7.48.0",
-    "zod": "^3.22.4",
+    "zod": "^4.6.6",
     "@hookform/resolvers": "^3.3.4"
   },
   "devDependencies": {

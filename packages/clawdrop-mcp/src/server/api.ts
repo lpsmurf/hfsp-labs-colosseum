@@ -3,7 +3,7 @@ import cors from 'cors';
 import { handleToolCall } from './tools';
 import { ToolInputSchemas } from './schemas';
 import logger from '../utils/logger';
-import { ZodError } from 'zod';
+import { ZodError } from 'zod/v3';
 import { x402Middleware } from '../middleware/x402';
 import paymentMiddleware from '../middleware/payment';
 import transactionRouter from '../api/routes/transactions';

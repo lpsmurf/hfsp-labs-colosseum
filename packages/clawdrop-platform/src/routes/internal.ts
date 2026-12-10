@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { db } from '../db/index.js';
 import { createUserKey, getKeyUsage } from '../services/openrouter-provisioner.js';
 

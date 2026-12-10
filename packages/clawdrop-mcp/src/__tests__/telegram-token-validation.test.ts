@@ -12,7 +12,7 @@
  *            packages/clawdrop-mcp/src/server/tools.ts (validateTelegramToken)
  */
 
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { DeployAgentInputSchema } from '../server/schemas';
 
 describe('[CODEX-STREAM1] Telegram Token Validation', () => {

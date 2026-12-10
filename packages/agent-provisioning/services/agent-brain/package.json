@@ -19,7 +19,7 @@
     "mastra": "^1.6.0",
     "pino": "^8.19.0",
     "pino-pretty": "^10.2.3",
-    "zod": "^3.24.0"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
