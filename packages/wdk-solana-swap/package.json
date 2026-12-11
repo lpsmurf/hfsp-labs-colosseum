@@ -23,7 +23,7 @@
     "test": "brittle tests/wdk-swap-solana-protocol-solana.test.js"
   },
   "dependencies": {
-    "@solana/web3.js": "^1.98.0",
+    "@solana/web3.js": "^1.99.0",
     "@tetherto/wdk-wallet": "^1.0.0-beta.1",
     "bare-node-runtime": "^1.1.4"
   },
