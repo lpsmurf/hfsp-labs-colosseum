@@ -46,10 +46,20 @@ agentic-flow audit (see `multihopper-flow-audit/`), turning one-off findings int
 | `info-leak` | `DYN-INFO-001/002` | Stack traces / secrets in error responses |
 | **`schema-leak`** | `DYN-LEAK-001/002` | **DB query/schema leaked on crafted input** (numeric overflow 2^63, type confusion, prototype pollution, malformed JSON) — the A13 / auth-table-leak class; plus unhandled 500s on bad input |
 | **`headers`** | `DYN-HDR-001` | Missing recommended security headers |
+| **`rate-limit`** | `DYN-RATE-001` | 20-request burst served with no 429/503 — no throttling observed (LOW, MEDIUM confidence: the real limit may sit above the burst size) |
+| **`exposed-files`** | `DYN-FILE-001/002/003/004` | `/.git/*`, `/.env*`, SQL dumps, `wp-config` backups, `/server-status`, `/actuator/env`, `phpinfo` served from the web root — marker-verified so SPA catch-alls don't false-positive; contents never reproduced in the report |
+| **`tls`** | `DYN-TLS-001/002/003` | TLS < 1.2 negotiated, TLS 1.0 still accepted, certificate expiring ≤ 14 days |
+| **`payment-verify`** | `DYN-PAY-001/002` | **Opt-in** (`"verify": true` in the POST body): fabricated-but-well-formed credentials — V2-shaped `PAYMENT-SIGNATURE` with zeroed signature, nonexistent tx hash, malformed encodings — must all be rejected. Any HTTP 200 is a confirmed free-ride bypass |
 | **`solana-upgrade-authority`** | `CHAIN-UPGRADE-001` | **Solana programs upgradeable by a single plain keypair** (not immutable / not multisig) — the "UPGRADE-AUTH" centralization class. Exported `checkProgramUpgradeAuthority(programIds, cluster)`; feed program IDs extracted from the repo or provided explicitly (read-only RPC) |
 
+Findings a live probe actually reproduced carry `verifiedLive: true` plus an `evidence`
+field (request/response shape — never secrets or payloads), and the report summary counts
+them in `confirmedLive`.
+
 All endpoint probes run behind an SSRF guard (`assertSafeEndpoint`) that refuses non-HTTPS and
-private/reserved/link-local/metadata targets before any request is made.
+private/reserved/link-local/metadata targets before any request is made. Probes are benign
+and read-only: the payment-verify cases are invalid credentials a correct server rejects
+before any state change.
 
 ## Endpoints
 

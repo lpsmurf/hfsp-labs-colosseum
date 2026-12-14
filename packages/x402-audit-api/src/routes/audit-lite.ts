@@ -77,7 +77,7 @@ auditRouter.get('/', (req, res) => {
         'SAST — OWASP Top 10 / CWE heuristics (SQLi, cmd injection, SSRF, weak crypto, eval, path traversal, JWT, TLS bypass)',
         'x402 deep checks — webhook parse-before-verify, replay/idempotency, amount & network validation',
         'Static analysis — CORS misconfiguration, payment bypass patterns',
-        'Dynamic probing — live auth bypass, CORS probe, info-leak probe',
+        'Dynamic probing — live auth bypass, CORS probe, info-leak probe, schema-leak probe, exposed-files probe, TLS posture, rate-limit observation',
       ],
       turnaround: '~30 seconds',
       aiInsights: false,
@@ -99,6 +99,7 @@ auditRouter.post('/', limiter, async (req, res) => {
   const txHash   = (req.headers['x-payment'] as string | undefined)?.trim();
   const repo     = typeof req.body?.repo     === 'string' ? req.body.repo.trim()     : null;
   const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : null;
+  const verify   = req.body?.verify === true;
 
   if (usesLegacyPayment(req) && !txHash) { res.status(400).json({ error: 'Missing X-Payment header' }); return; }
   if (!repo)   { res.status(400).json({ error: 'Missing body.repo' }); return; }
@@ -129,7 +130,7 @@ auditRouter.post('/', limiter, async (req, res) => {
 
     const [staticResult, dynamicFindings] = await Promise.all([
       analyzeStatic(repoMeta.files),
-      liveUrl ? runDynamicProbes(liveUrl) : Promise.resolve([]),
+      liveUrl ? runDynamicProbes(liveUrl, { verify }) : Promise.resolve([]),
     ]);
 
     const report = buildReport(
