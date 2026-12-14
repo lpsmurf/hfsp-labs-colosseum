@@ -67,14 +67,14 @@ function auditErrorBody(err: unknown, what: string) {
 }
 
 // Shared by the preview and paid paths.
-async function runAudit(repo: string, endpoint: string | null, tier: Tier) {
+async function runAudit(repo: string, endpoint: string | null, tier: Tier, verify = false) {
   const engines  = engineSet(tier);
   const repoMeta = await fetchRepo(repo);
   const liveUrl  = engines.has('dynamic') ? (endpoint ?? repoMeta.liveEndpoint) : null;
 
   const [staticResult, dynamicFindings] = await Promise.all([
     analyzeStatic(repoMeta.files, engines),
-    liveUrl ? runDynamicProbes(liveUrl) : Promise.resolve([]),
+    liveUrl ? runDynamicProbes(liveUrl, { verify }) : Promise.resolve([]),
   ]);
 
   // Needs the static pass first: patch-age is only scored on files the static
@@ -249,7 +249,8 @@ auditRouter.get('/', (req, res) => {
            'Static analysis (Solidity) — reentrancy ordering, unchecked calls and ERC-20 returns, tx.origin auth, signature replay, spot-price oracles, unprotected initializers; findings cite SWC/CWE',
            'Static analysis (Solana/Anchor) — missing signer and owner checks, unconstrained accounts, PDA bump canonicalization, arbitrary CPI, account revival, overflow-checks',
            'Verification-cache correctness (Solidity/Rust/C++) — cache-hit short-circuits and keys that do not bind the verified object',
-           'Dynamic probing — live auth bypass test, CORS probe, info-leak probe',
+           'Dynamic probing — live auth bypass test, CORS probe, info-leak probe, schema-leak probe, exposed-files probe, TLS posture, rate-limit observation',
+           'Pass "verify": true in the POST body to add the deep payment-gate check — fabricated V2/legacy credentials must be rejected (off by default)',
            'Dependency advisories (OSV) and patch age on security-critical paths',
            'AI pass — reads the source and proposes its own loss-of-funds findings, which is the only engine here that reaches logic and accounting bugs rather than known patterns',
            'Every finding carries a confidence level. AI findings are unverified hypotheses capped at MEDIUM, and any citing code we did not send are discarded rather than reported',
@@ -290,6 +291,10 @@ auditRouter.post('/', limiter, async (req, res) => {
   const txHash   = (req.headers['x-payment'] as string | undefined)?.trim();
   const repo     = typeof req.body?.repo     === 'string' ? req.body.repo.trim()     : null;
   const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : null;
+  // verify:true adds the deep payment-gate probe — fabricated-but-well-formed
+  // credentials must be rejected. Off by default; the standard probe set runs
+  // either way.
+  const verify   = req.body?.verify === true;
 
   // The tier must match what was paid for. Default keeps older clients working.
   const tierId = req.body?.tier === undefined ? DEFAULT_TIER : parseTier(req.body.tier);
@@ -355,7 +360,7 @@ auditRouter.post('/', limiter, async (req, res) => {
 
   // Run the audit
   try {
-    const { report, engines, ai } = await runAudit(repo, endpoint, tier);
+    const { report, engines, ai } = await runAudit(repo, endpoint, tier, verify);
 
     // AI feedback via ACE Data Cloud (OpenAI gpt-4o-mini, paid via x402)
     const aiFeedback = engines.has('ai-summary')
@@ -371,6 +376,7 @@ auditRouter.post('/', limiter, async (req, res) => {
     res.status(200).json({
       ...report,
       tier: tier.id,
+      verifyRan: verify && !!report.meta.liveEndpoint,
       aiFeedback,
       // Honest statement of what this tier did not look at, so a clean report
       // is never mistaken for a complete one.

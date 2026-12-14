@@ -7,6 +7,10 @@ import { probeDataExposure } from './data-exposure.js';
 import { probeSchemaLeak }  from './schema-leak.js';
 import { probeHeaders }     from './headers.js';
 import { probeHttpMethods } from './http-methods.js';
+import { probeRateLimit }   from './rate-limit.js';
+import { probeExposedFiles } from './exposed-files.js';
+import { probeTls }         from './tls.js';
+import { probePaymentVerify } from './payment-verify.js';
 import type { Finding }    from '../report.js';
 
 export { checkProgramUpgradeAuthority } from './solana-upgrade-authority.js';
@@ -75,11 +79,18 @@ async function assertSafeEndpoint(raw: string): Promise<URL> {
   return url;
 }
 
-export async function runDynamicProbes(endpoint: string): Promise<Finding[]> {
+export interface DynamicProbeOptions {
+  // Deeper payment-gate verification: fabricated-but-well-formed credentials
+  // must be rejected. Opt-in because it makes a stronger claim about the
+  // target than the standard probe set.
+  verify?: boolean;
+}
+
+export async function runDynamicProbes(endpoint: string, opts: DynamicProbeOptions = {}): Promise<Finding[]> {
   await assertSafeEndpoint(endpoint); // throws → caller catches, no probes run
   const findings: Finding[] = [];
 
-  const [bypass, cors, info, exposure, leak, headers, methods] = await Promise.allSettled([
+  const jobs = [
     probeAuthBypass(endpoint),
     probeCors(endpoint),
     probeInfoLeak(endpoint),
@@ -87,9 +98,14 @@ export async function runDynamicProbes(endpoint: string): Promise<Finding[]> {
     probeSchemaLeak(endpoint),
     probeHeaders(endpoint),
     probeHttpMethods(endpoint),
-  ]);
+    probeRateLimit(endpoint),
+    probeExposedFiles(endpoint),
+    probeTls(endpoint),
+    ...(opts.verify ? [probePaymentVerify(endpoint)] : []),
+  ];
 
-  for (const r of [bypass, cors, info, exposure, leak, headers, methods]) {
+  const results = await Promise.allSettled(jobs);
+  for (const r of results) {
     if (r.status === 'fulfilled') findings.push(...r.value);
   }
 

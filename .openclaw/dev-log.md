@@ -80,3 +80,22 @@
 - `[TECHNICAL]` Used `@solana/spl-token` for client USDC transfers (ATA creation + transfer instruction) instead of raw instructions — cleaner and handles ATA creation edge case
 
 **Status at close:** `@hfsp/x402-sdk` v0.1.0 scaffolded, tested, and built. Ready for npm publish or grant submission proof-of-work attachment.
+
+---
+
+### 2026-12-14 Session 1
+
+**Status at open:** On `fix/storefront-payment-verify-key-encryption` branch tip; moving work to a fresh branch off main.
+**Goal:** Add the bounded live-verification probes (ported from the cso `--active` recommendation) to x402-audit-api as product features.
+
+#### Built / Changed
+- `[USER-FACING]` x402-audit-api dynamic probes — four new live checks: `rate-limit` (20-req burst, no 429 → LOW finding), `exposed-files` (marker-verified /.git, /.env, SQL dumps, backups, actuator, phpinfo — contents never reproduced), `tls` (protocol floor + cert expiry ≤14d), and opt-in `payment-verify` (`"verify": true` in POST body — fabricated V2/legacy credentials must be rejected; any 200 = confirmed bypass)
+- `[TECHNICAL]` `Finding.verifiedLive` + `evidence` fields and `summary.confirmedLive` count in report.ts — live-reproduced findings are now distinguishable from static suspicions
+- `[TECHNICAL]` `runDynamicProbes(endpoint, { verify })` options param; wired through /audit and /audit-lite routes
+- `[TECHNICAL]` 8 new vitest cases (local HTTP server fixtures); 136/136 package tests pass, typecheck clean
+
+#### Decided / Learned
+- `[LEARNING]` Payment-verify stays opt-in (`verify:true`) — a fabricated-credential probe makes a stronger claim about third-party targets than the standard read-only set, matching the authorization reasoning in the cso --active spec
+- `[TECHNICAL]` SSRF guard (`assertSafeEndpoint`) runs once before all probes; tls.ts re-resolves DNS and connects to the validated IP with SNI to avoid a DNS-rebinding TOCTOU gap
+
+**Status at close:** PR open — `feat/audit-api-active-probes`.

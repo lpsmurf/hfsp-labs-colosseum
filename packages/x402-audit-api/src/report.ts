@@ -22,6 +22,12 @@ export interface Finding {
   confidence?: Confidence;
   // Standards and prior art: SWC ids, CWE ids, or a URL an auditor can follow.
   refs?:       string[];
+  // Set when a dynamic probe reproduced the issue against the live endpoint —
+  // upgrades the finding from "pattern/likely" to "confirmed on the deployed
+  // service". `evidence` carries a short request/response description and must
+  // never contain secrets or response payloads.
+  verifiedLive?: boolean;
+  evidence?:     string;
 }
 
 export interface AuditReport {
@@ -47,6 +53,8 @@ export interface AuditReport {
     // Findings below HIGH confidence — the part of the report a human still owes
     // a look before anything is reported upstream.
     needsReview: number;
+    // Findings a live probe reproduced against the running endpoint.
+    confirmedLive: number;
     verdict:  'CLEAN' | 'ISSUES_FOUND' | 'CRITICAL_ISSUES';
   };
   findings: Finding[];
@@ -93,9 +101,11 @@ export function buildReport(
 
   const counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
   let needsReview = 0;
+  let confirmedLive = 0;
   for (const f of unique) {
     counts[f.severity.toLowerCase() as keyof typeof counts]++;
     if ((f.confidence ?? 'HIGH') !== 'HIGH') needsReview++;
+    if (f.verifiedLive) confirmedLive++;
   }
 
   const verdict = counts.critical > 0
@@ -112,7 +122,7 @@ export function buildReport(
       dynamicProbes,
       coverage,
     },
-    summary: { ...counts, total: unique.length, needsReview, verdict },
+    summary: { ...counts, total: unique.length, needsReview, confirmedLive, verdict },
     findings: unique,
     attackSurface,
   };
