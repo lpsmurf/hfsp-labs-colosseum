@@ -9,6 +9,7 @@ import { checkSupplyChain }    from './supply-chain.js';
 import { checkUncheckedMath }  from './unchecked-math.js';
 import { checkDos }            from './dos.js';
 import { checkExposure }       from './exposure.js';
+import { checkDevToolPins }    from './devtools.js';
 import { checkAccessControl, accessControlInventory } from './access-control.js';
 import type { AttackSurface }  from './access-control.js';
 import { langOf }              from '../lang.js';
@@ -57,7 +58,10 @@ export async function analyzeStatic(
 
     // package.json lifecycle scripts and non-registry deps. Keyed on filename
     // rather than language, so it runs before the language switch.
-    if (on('supply-chain')) findings.push(...checkSupplyChain(file));
+    if (on('supply-chain')) {
+      findings.push(...checkSupplyChain(file));
+      findings.push(...checkDevToolPins(file));
+    }
 
     // The rest are language-specific. Running Solidity patterns over TypeScript
     // was the fastest way to fill a report with nonsense.
