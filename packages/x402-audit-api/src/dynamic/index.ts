@@ -7,6 +7,8 @@ import { probeDataExposure } from './data-exposure.js';
 import { probeSchemaLeak }  from './schema-leak.js';
 import { probeHeaders }     from './headers.js';
 import { probeHttpMethods } from './http-methods.js';
+import { probeDevServer }  from './dev-server.js';
+import { probeServicePorts } from './service-ports.js';
 import type { Finding }    from '../report.js';
 
 export { checkProgramUpgradeAuthority } from './solana-upgrade-authority.js';
@@ -79,7 +81,7 @@ export async function runDynamicProbes(endpoint: string): Promise<Finding[]> {
   await assertSafeEndpoint(endpoint); // throws → caller catches, no probes run
   const findings: Finding[] = [];
 
-  const [bypass, cors, info, exposure, leak, headers, methods] = await Promise.allSettled([
+  const [bypass, cors, info, exposure, leak, headers, methods, devserver, svcports] = await Promise.allSettled([
     probeAuthBypass(endpoint),
     probeCors(endpoint),
     probeInfoLeak(endpoint),
@@ -87,9 +89,11 @@ export async function runDynamicProbes(endpoint: string): Promise<Finding[]> {
     probeSchemaLeak(endpoint),
     probeHeaders(endpoint),
     probeHttpMethods(endpoint),
+    probeDevServer(endpoint),
+    probeServicePorts(endpoint),
   ]);
 
-  for (const r of [bypass, cors, info, exposure, leak, headers, methods]) {
+  for (const r of [bypass, cors, info, exposure, leak, headers, methods, devserver, svcports]) {
     if (r.status === 'fulfilled') findings.push(...r.value);
   }
 
